@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="am" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAMILA | Professional Portfolio & Capability Report</title>
+    <!-- Tailwind CSS for modern utility styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- ChartJS for rendering high-quality interactive data visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- FontAwesome for beautiful icon displays -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Inter:wght@300;400;600;800&display=swap');
+        
+        body { 
+            font-family: 'Inter', sans-serif;
+            background-color: #050505; 
+            color: #e5e5e5; 
+        }
+        
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+
+        .orange-glow { 
+            text-shadow: 0 0 15px rgba(255, 117, 31, 0.7); 
+        }
+        
+        .box-glow {
+            box-shadow: 0 0 20px rgba(255, 117, 31, 0.15);
+        }
+        
+        .box-glow-hover:hover {
+            box-shadow: 0 0 30px rgba(255, 117, 31, 0.4);
+            border-color: #ff751f;
+        }
+
+        .chart-container { 
+            position: relative; 
+            width: 100%; 
+            max-width: 600px; 
+            margin: auto; 
+            height: 350px; 
+        }
+
+        /* Dynamic Orange CSS Filter to tint the teal animation GIF into pure #ff751f orange */
+        .orange-tint-filter {
+            filter: grayscale(100%) sepia(100%) hue-rotate(330deg) saturate(1100%) brightness(0.9) contrast(115%);
+        }
+
+        /* Standard custom scrollbar to match dark/orange theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d0d0d;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #ff751f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e05e10;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#ff751f] selection:text-black">
+
+    <nav class="fixed top-0 w-full z-50 bg-[#050505]/90 backdrop-blur-md border-b border-[#ff751f]/20">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="text-2xl font-black text-[#ff751f] tracking-tighter flex items-center gap-2">
+                <span class="w-3 h-3 bg-[#ff751f] rounded-full animate-ping"></span>
+                MAMILA<span class="text-white">.DEV</span>
+            </div>
+            
+            <div class="hidden md:flex space-x-8 text-xs uppercase tracking-widest font-semibold">
+                <a href="#intro" data-i18n="nav-intro" class="hover:text-[#ff751f] transition duration-300">መግቢያ</a>
+                <a href="#explorer" data-i18n="nav-explorer" class="hover:text-[#ff751f] transition duration-300">ክህሎቶች መመርመሪያ</a>
+                <a href="#analytics" data-i18n="nav-analytics" class="hover:text-[#ff751f] transition duration-300">የዳታ ትንተና</a>
+                <a href="#projects" data-i18n="nav-projects" class="hover:text-[#ff751f] transition duration-300">ስራዎች</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <!-- Multilingual Switcher -->
+                <div class="flex items-center gap-1 border border-[#ff751f]/30 bg-black/40 p-1 rounded-lg">
+                    <button onclick="toggleLanguage('am')" id="lang-am" class="px-2.5 py-1 text-xs font-bold rounded transition-all duration-300 bg-[#ff751f] text-black">አማ</button>
+                    <button onclick="toggleLanguage('en')" id="lang-en" class="px-2.5 py-1 text-xs font-bold rounded transition-all duration-300 text-gray-400 hover:text-white">EN</button>
+                </div>
+                
+                <a href="#contact" data-i18n="nav-contact-btn" class="px-5 py-2.5 border border-[#ff751f] text-[#ff751f] hover:bg-[#ff751f] hover:text-black rounded-lg transition-all duration-300 font-bold text-sm">
+                    አግኘኝ <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-28 pb-12 px-6 max-w-7xl mx-auto">
+        
+        <section class="text-center py-8 space-y-3">
+            <h1 class="text-5xl sm:text-7xl font-black text-[#ff751f] tracking-widest orange-glow uppercase code-font">
+                &lt; Hello World! &gt;
+            </h1>
+            <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+                I'm Mamila
+            </h2>
+            <div class="flex justify-center py-2">
+                <!-- Customized typing SVG in matching orange color -->
+                <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&size=25&duration=3000&pause=1000&color=ff751f&center=true&vCenter=true&width=600&lines=AI+%26+ML+Developer;Full+Stack+Engineer;Tech+Explorer;Open+Source+Contributor" 
+                     alt="Typing SVG" 
+                     class="max-w-full h-auto">
+            </div>
+        </section>
+
+        <section id="intro" class="py-12 border-b border-white/10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-[#ff751f]/10 border border-[#ff751f]/30 rounded-full text-[#ff751f] text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-shield-halved"></i> Verified Portfolio & Capability
+                    </div>
+                    <h3 class="text-3xl sm:text-5xl font-black leading-tight tracking-tight">
+                        <span data-i18n="hero-title-1">በቴክኖሎጂ</span> <span class="text-[#ff751f] orange-glow" data-i18n="hero-title-glowing">ውጤታማነትን</span> <span data-i18n="hero-title-2">እና ዘመናዊነትን መገንባት።</span>
+                    </h3>
+                    <p class="text-lg text-gray-400 max-w-2xl leading-relaxed" data-i18n="hero-desc">
+                        እንኳን ወደ ሙያዊ የችሎታ ትንተና ሪፖርቴ በደህና መጡ። ይህ መተግበሪያ የእኔን የፕሮግራሚንግ ቋንቋዎች ብቃት፣ የተለያዩ የቴክኖሎጂ ዘርፎች ተሞክሮ እና የዳታ ሳይንስ እውቀቴን በዝርዝር የሚያሳይ በይነተገናኝ መድረክ ነው።
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-xs font-bold uppercase tracking-widest"><i class="fa-brands fa-python text-[#ff751f] mr-1.5"></i> Python expert</span>
+                        <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-xs font-bold uppercase tracking-widest"><i class="fa-brands fa-js text-[#ff751f] mr-1.5"></i> Web Architect</span>
+                        <span class="px-4 py-2 bg-white/5 border border-white/10 rounded-lg text-white text-xs font-bold uppercase tracking-widest"><i class="fa-solid fa-server text-[#ff751f] mr-1.5"></i> Full-Stack</span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Beautifully Tinted Animation Container - Clean view only animation as requested -->
+                    <div class="bg-black border border-[#ff751f]/35 rounded-xl p-2 box-glow relative overflow-hidden group">
+                        <!-- Referencing image file verbatim, converting cyan background to neon orange -->
+                        <img src="68747470733a2f2f6d656469612e67697068792e636f6d2f6d656469612f336f4b49504571444755554c7045553061512f67697068792e676966.jpg" 
+                             alt="Mamila Coder Dashboard" 
+                             class="w-full h-auto rounded-lg object-cover orange-tint-filter transition-all duration-500 opacity-90 group-hover:opacity-100"
+                             onerror="this.src='https://media.giphy.com/media/3oKIPEqDGUULpEU0aQ/giphy.gif';">
+                    </div>
+
+                    <!-- Terminal Simulation Screen -->
+                    <div class="bg-black border border-white/10 rounded-xl p-5 relative overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-3 mb-4">
+                            <div class="flex space-x-1.5">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                            </div>
+                            <span class="text-xs text-gray-500 code-font">mamila@terminal:~</span>
+                        </div>
+                        <div class="space-y-3 text-sm code-font min-h-[140px]">
+                            <p class="text-gray-500">$ <span class="text-white">whoami</span></p>
+                            <p class="text-[#ff751f]" data-i18n="terminal-whoami">MAMILA - Full Stack software engineer, Data scientist & AI innovator.</p>
+                            <p class="text-gray-500">$ <span class="text-white">cat stack.txt</span></p>
+                            <p class="text-emerald-400">-> Python, JavaScript, Java, C++, Swift, C#</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="explorer" class="py-16 border-b border-white/10">
+            <div class="mb-12">
+                <h2 class="text-3xl font-extrabold flex items-center gap-3">
+                    <span class="w-8 h-1 bg-[#ff751f]"></span> <span data-i18n="explorer-title">የክህሎት በይነተገናኝ መመርመሪያ (Tech Explorer)</span>
+                </h2>
+                <p class="text-gray-400 mt-2" data-i18n="explorer-desc">
+                    ለመመርመር ከዚህ በታች ካሉት የፕሮግራሚንግ ቋንቋዎች አንዱን ይምረጡ። ያንን ቋንቋ ተጠቅሜ የምሰራባቸው ዋና ዋና የሙያ ዘርፎች ወዲያውኑ ይገለጣሉ።
+                </p>
+            </div>
+
+            <!-- Language Buttons Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-6 gap-3 mb-8" id="lang-btn-container">
+                <button onclick="filterLanguage('python')" id="btn-python" class="px-4 py-3 bg-[#ff751f] text-black border border-[#ff751f] font-bold rounded-lg transition-all duration-300 text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-python"></i> Python
+                </button>
+                <button onclick="filterLanguage('javascript')" id="btn-javascript" class="px-4 py-3 bg-white/5 text-white border border-white/10 hover:border-[#ff751f]/50 font-bold rounded-lg transition-all duration-300 text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-js"></i> JavaScript
+                </button>
+                <button onclick="filterLanguage('java')" id="btn-java" class="px-4 py-3 bg-white/5 text-white border border-white/10 hover:border-[#ff751f]/50 font-bold rounded-lg transition-all duration-300 text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-java"></i> Java
+                </button>
+                <button onclick="filterLanguage('cpp')" id="btn-cpp" class="px-4 py-3 bg-white/5 text-white border border-white/10 hover:border-[#ff751f]/50 font-bold rounded-lg transition-all duration-300 text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-code"></i> C++
+                </button>
+                <button onclick="filterLanguage('swift')" id="btn-swift" class="px-4 py-3 bg-white/5 text-white border border-white/10 hover:border-[#ff751f]/50 font-bold rounded-lg transition-all duration-300 text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-swift"></i> Swift
+                </button>
+                <button onclick="filterLanguage('csharp')" id="btn-csharp" class="px-4 py-3 bg-white/5 text-white border border-white/10 hover:border-[#ff751f]/50 font-bold rounded-lg transition-all duration-300 text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-hashtag"></i> C#
+                </button>
+            </div>
+
+            <!-- Dynamic Domain Container -->
+            <div class="bg-black/40 border border-white/15 p-8 rounded-xl min-h-[250px]" id="domain-details-box">
+                <div class="flex items-center gap-4 mb-4">
+                    <div class="w-12 h-12 rounded-lg bg-[#ff751f]/15 border border-[#ff751f]/40 flex items-center justify-center text-[#ff751f] text-2xl" id="lang-icon">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-bold" id="lang-title">Python Language Profile</h3>
+                        <p class="text-xs text-[#ff751f] uppercase tracking-widest" id="lang-tagline">Primary: AI, Machine Learning & Analytics</p>
+                    </div>
+                </div>
+                <p class="text-gray-300 mb-6" id="lang-description">
+                    ፓይዘንን በመጠቀም እጅግ የተራቀቁ የማሽን ለርኒንግ ሞዴሎችን እገነባለሁ። ትላልቅ የዳታ ስብስቦችን በመተንተን፣ ጠቃሚ መረጃዎችን ለማግኘት እና ለውሳኔ ሰጪዎች የሚሆኑ አውቶሜሽኖችን እንዲሁም ቪዥዋላይዜሽኖችን እሰራለሁ።
+                </p>
+                <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3" data-i18n="explorer-subtitles">ዋና ዋና የሥራ ዘርፎች (Domains)</h4>
+                <div class="flex flex-wrap gap-2" id="lang-badges">
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs">Data Science</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs">Machine Learning</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs">Artificial Intelligence</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs">Automation</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs">Data Analysis</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs">Web Development</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="analytics" class="py-16 border-b border-white/10">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-extrabold mb-4" data-i18n="analytics-title">የክህሎት እና የዘርፍ ትንተና (Analytics Dashboard)</h2>
+                <p class="text-gray-400 max-w-3xl mx-auto" data-i18n="analytics-desc">
+                    በተለያዩ የሥራ ዘርፎች ላይ ያለኝን የክህሎት ስርጭት እና የትኩረት አቅጣጫዎች የሚያሳዩ በይነተገናኝ ግራፎች።
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Chart 1 -->
+                <div class="bg-black/30 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-bar text-[#ff751f]"></i> <span data-i18n="chart1-title">የክህሎት ደረጃ (Skill Distribution)</span>
+                        </h3>
+                        <p class="text-xs text-gray-400 mb-6" data-i18n="chart1-desc">የተጠቀሱትን ቋንቋዎች የማስተዳደርና የመጠቀም ብቃት በመቶኛ ሲሰላ።</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Chart 2 -->
+                <div class="bg-black/30 border border-white/10 rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-radar text-[#ff751f]"></i> <span data-i18n="chart2-title">የትኩረት አቅጣጫ (Domain Focus)</span>
+                        </h3>
+                        <p class="text-xs text-gray-400 mb-6" data-i18n="chart2-desc">በተለያዩ የቴክኖሎጂ ዘርፎች ላይ ያለኝ የሥራ ሰዓት እና የትኩረት ድርሻ።</p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="domainChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="py-16 border-b border-white/10">
+            <div class="mb-12">
+                <h2 class="text-3xl font-extrabold flex items-center gap-3">
+                    <span class="w-8 h-1 bg-[#ff751f]"></span> <span data-i18n="projects-title">ታዋቂ ፕሮጀክቶች (Featured Projects)</span>
+                </h2>
+                <p class="text-gray-400 mt-2" data-i18n="projects-desc">
+                    በተለያዩ የቴክኖሎጂ ስብስቦች በመጠቀም የገነባኋቸው ምርጥ ፕሮጀክቶች ዝርዝር።
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Project 1 -->
+                <div class="bg-black border border-white/10 rounded-xl p-6 box-glow-hover transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="text-[#ff751f] text-3xl mb-4"><i class="fa-solid fa-robot"></i></div>
+                        <h3 class="text-xl font-bold mb-2">AI Chatbot</h3>
+                        <p class="text-gray-400 text-sm mb-4" data-i18n="proj1-desc">በNLP (Natural Language Processing) እና የማሽን ለርኒንግ ስልተ-ቀመሮች የተገነባ የንግግር አርቴፊሻል ኢንተለጀንስ።</p>
+                    </div>
+                    <a href="#" class="text-[#ff751f] text-xs font-bold uppercase tracking-wider hover:underline flex items-center gap-1">
+                        <span data-i18n="projects-view">ሪፖዚቶሪ ተመልከት</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-black border border-white/10 rounded-xl p-6 box-glow-hover transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="text-[#ff751f] text-3xl mb-4"><i class="fa-solid fa-wallet"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Portfolio Website</h3>
+                        <p class="text-gray-400 text-sm mb-4" data-i18n="proj2-desc">በይነተገናኝ የሆኑ አኒሜሽኖችን እና ግራፊክሶችን የያዘ፣ እጅግ ውብ እና ዘመናዊ የግል ፖርትፎሊዮ ድረ-ገጽ።</p>
+                    </div>
+                    <a href="#" class="text-[#ff751f] text-xs font-bold uppercase tracking-wider hover:underline flex items-center gap-1">
+                        <span data-i18n="projects-view">ሪፖዚቶሪ ተመልከት</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-black border border-white/10 rounded-xl p-6 box-glow-hover transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="text-[#ff751f] text-3xl mb-4"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <h3 class="text-xl font-bold mb-2">E-commerce App</h3>
+                        <p class="text-gray-400 text-sm mb-4" data-i18n="proj3-desc">MERN (MongoDB, Express, React, Node.js) ስብስብን በመጠቀም የተሰራ እጅግ አስተማማኝ የኤሌክትሮኒክስ ግብይት መተግበሪያ።</p>
+                    </div>
+                    <a href="#" class="text-[#ff751f] text-xs font-bold uppercase tracking-wider hover:underline flex items-center gap-1">
+                        <span data-i18n="projects-view">ሪፖዚቶሪ ተመልከት</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="py-16">
+            <div class="bg-black border border-white/10 rounded-2xl p-8 md:p-12 box-glow text-center">
+                <h2 class="text-3xl font-extrabold mb-4" data-i18n="contact-title">አብረን እንስራ!</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto mb-8" data-i18n="contact-desc">
+                    በAI/ML፣ ሰርቨር ልማት ወይም በድርጅታዊ መተግበሪያዎች ላይ አብረን ለመስራት ፍላጎት ካለዎት፣ በሚከተሉት መንገዶች ሊያገኙኝ ይችላሉ።
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <a href="hailmariamgashaw@gmail.com" class="px-6 py-3 bg-[#ff751f] text-black font-extrabold rounded-lg hover:bg-[#e05e10] transition duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope"></i> <span data-i18n="contact-email">ኢሜይል ላክልኝ</span>
+                    </a>
+                    <a href="https://t.me/mamila085" target="_blank" class="px-6 py-3 bg-white/5 border border-white/10 text-white font-bold rounded-lg hover:border-[#ff751f] transition duration-300 flex items-center gap-2">
+                        <i class="fa-brands fa-telegram text-[#ff751f]"></i> <span data-i18n="contact-tg">ቴሌግራም</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-white/10 text-center">
+        <div class="text-[#ff751f] font-black text-2xl tracking-tighter mb-4">MAMILA</div>
+        <p class="text-gray-500 text-sm">© 2026 - Professional Engineering Report & Portfolio. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Language Database to power the Tech Explorer with Bilingual Support
+        const langDatabase = {
+            python: {
+                am: {
+                    title: "Python Language Profile",
+                    tagline: "Primary: AI, Machine Learning & Analytics",
+                    icon: '<i class="fa-brands fa-python"></i>',
+                    description: "ፓይዘንን በመጠቀም እጅግ የተራቀቁ የማሽን ለርኒንግ ሞዴሎችን እገነባለሁ። ትላልቅ የዳታ ስብስቦችን በመተንተን፣ ጠቃሚ መረጃዎችን ለማግኘት እና ለውሳኔ ሰጪዎች የሚሆኑ አውቶሜሽኖችን እንዲሁም ቪዥዋላይዜሽኖችን እሰራለሁ።",
+                    badges: ["Data Science", "Machine Learning", "Artificial Intelligence", "Automation", "Data Analysis", "Data Visualization"]
+                },
+                en: {
+                    title: "Python Language Profile",
+                    tagline: "Primary: AI, Machine Learning & Analytics",
+                    icon: '<i class="fa-brands fa-python"></i>',
+                    description: "I construct highly advanced machine learning models using Python. I process and analyze massive datasets, extracting valuable insights and building custom automations and stunning visualizations for data-driven decisions.",
+                    badges: ["Data Science", "Machine Learning", "Artificial Intelligence", "Automation", "Data Analysis", "Data Visualization"]
+                }
+            },
+            javascript: {
+                am: {
+                    title: "JavaScript / Node.js Profile",
+                    tagline: "Primary: Full-Stack Web & Automation",
+                    icon: '<i class="fa-brands fa-js"></i>',
+                    description: "በጃቫስክሪፕት በይነተገናኝ የሆኑ ውብ ድረ-ገጾችን እና ፈጣን ሰርቨሮችን በNode.js እገነባለሁ። እንዲሁም የቻትቦት ሲስተሞችን (Chatbot Development) እና विभिन्न የመረጃ ማውጫዎችን (Scrapers/Automation) በስፋት እሰራለሁ።",
+                    badges: ["Web Dev (CSS3/JS)", "Node.js Backend", "Mobile Apps", "IoT", "Automation", "Chatbots", "Machine Learning"]
+                },
+                en: {
+                    title: "JavaScript / Node.js Profile",
+                    tagline: "Primary: Full-Stack Web & Automation",
+                    icon: '<i class="fa-brands fa-js"></i>',
+                    description: "I build highly interactive, beautiful modern web apps and incredibly fast backend servers using Node.js and JavaScript ecosystems. I also design conversational chatbot services and automation scrapers.",
+                    badges: ["Web Dev (CSS3/JS)", "Node.js Backend", "Mobile Apps", "IoT", "Automation", "Chatbots", "Machine Learning"]
+                }
+            },
+            java: {
+                am: {
+                    title: "Java Platform Profile",
+                    tagline: "Primary: Android Apps & Enterprise Systems",
+                    icon: '<i class="fa-brands fa-java"></i>',
+                    description: "ለአንድሮይድ ስልኮች ዘመናዊ መተግበሪያዎችን እሰራለሁ። በተጨማሪም ለትላልቅ ድርጅቶች የሚሆኑ ደህንነታቸው የተጠበቀ የኋላ-ደጅ (Server-side) ሲስተሞች፣ የክላውድ ሲስተሞች እና የነገሮች ኢንተርኔት (IoT) አውታረ-መረቦችን እገነባለሁ።",
+                    badges: ["Android Apps", "Server-side", "Enterprise Apps", "Big Data", "Cloud Computing", "IoT"]
+                },
+                en: {
+                    title: "Java Platform Profile",
+                    tagline: "Primary: Android Apps & Enterprise Systems",
+                    icon: '<i class="fa-brands fa-java"></i>',
+                    description: "I build high-performance native Android applications. Additionally, I architect exceptionally secure enterprise backend architectures, scalable cloud infrastructure, and robust IoT gateways.",
+                    badges: ["Android Apps", "Server-side", "Enterprise Apps", "Big Data", "Cloud Computing", "IoT"]
+                }
+            },
+            cpp: {
+                am: {
+                    title: "C++ Programming Profile",
+                    tagline: "Primary: System Architecture & Game Engines",
+                    icon: '<i class="fa-solid fa-code"></i>',
+                    description: "እጅግ በጣም ፈጣን የሆኑ ሲስተሞችን፣ የኮምፒውተር እይታ (Computer Vision) ያላቸው አፖችን፣ ጌሞችን (Game Dev) እና ከሃርድዌር ጋር በቀጥታ የሚገናኙ ሲስተሞችን (Embedded Systems) ለመስራት C++ን እጠቀማለሁ።",
+                    badges: ["Games Development", "GUI Apps", "Operating Systems", "Embedded Systems", "Computer Vision", "Networking"]
+                },
+                en: {
+                    title: "C++ Programming Profile",
+                    tagline: "Primary: System Architecture & Game Engines",
+                    icon: '<i class="fa-solid fa-code"></i>',
+                    description: "I deploy C++ to write ultra-high-speed operations, graphics engines, game dynamics, computer vision modules, and deeply integrated embedded firmware connecting directly to physical hardware architectures.",
+                    badges: ["Games Development", "GUI Apps", "Operating Systems", "Embedded Systems", "Computer Vision", "Networking"]
+                }
+            },
+            swift: {
+                am: {
+                    title: "Swift OS Profile",
+                    tagline: "Primary: Native iOS & macOS Architecture",
+                    icon: '<i class="fa-brands fa-swift"></i>',
+                    description: "ለአፕል ምርቶች (iOS, macOS) እጅግ ፈጣን እና ውብ በይነገጽ ያላቸውን አፖች እገነባለሁ። በስዊፍት ላይ የተመሰረቱ የማሽን ለርኒንግ (Deep Learning) ሞዴሎችንም አዋህዳለሁ።",
+                    badges: ["iOS App Dev", "macOS App Dev", "Deep Learning", "IoT", "Server-side", "Open Source"]
+                },
+                en: {
+                    title: "Swift OS Profile",
+                    tagline: "Primary: Native iOS & macOS Architecture",
+                    icon: '<i class="fa-brands fa-swift"></i>',
+                    description: "I program premium Apple ecosystem applications for iOS and macOS. I combine native performance with deep learning models to implement advanced on-device intelligence elements smoothly.",
+                    badges: ["iOS App Dev", "macOS App Dev", "Deep Learning", "IoT", "Server-side", "Open Source"]
+                }
+            },
+            csharp: {
+                am: {
+                    title: "C# / Unity Profile",
+                    tagline: "Primary: 2D/3D Game Dev & Desktop Systems",
+                    icon: '<i class="fa-solid fa-hashtag"></i>',
+                    description: "በUnity Engine እጅግ ማራኪ የሆኑ ጨዋታዎችን እሰራለሁ። እንዲሁም በASP.NET ኃይለኛ የሰርቨር ሲስተሞችን እና ለዊንዶውስ ኮምፒውተሮች የሚሆኑ የዴስክቶፕ መተግበሪያዎችን እገነባለሁ።",
+                    badges: ["Unity Games Dev", "ASP.NET Backend", "IoT", "Robotics", "Cloud Computing", "Database Programming"]
+                },
+                en: {
+                    title: "C# / Unity Profile",
+                    tagline: "Primary: 2D/3D Game Dev & Desktop Systems",
+                    icon: '<i class="fa-solid fa-hashtag"></i>',
+                    description: "I leverage Unity to craft spectacular immersive 2D and 3D gaming systems. Additionally, I construct high-reliability database operations, robotic automations, and enterprise web servers using ASP.NET.",
+                    badges: ["Unity Games Dev", "ASP.NET Backend", "IoT", "Robotics", "Cloud Computing", "Database Programming"]
+                }
+            }
+        };
+
+        // Static Page Translations
+        const translations = {
+            am: {
+                "nav-intro": "መግቢያ",
+                "nav-explorer": "ክህሎቶች መመርመሪያ",
+                "nav-analytics": "የዳታ ትንተና",
+                "nav-projects": "ስራዎች",
+                "nav-contact-btn": 'አግኘኝ <i class="fa-solid fa-arrow-right ml-2"></i>',
+                "hero-title-1": "በቴክኖሎጂ",
+                "hero-title-glowing": "ውጤታማነትን",
+                "hero-title-2": "እና ዘመናዊነትን መገንባት።",
+                "hero-desc": "እንኳን ወደ ሙያዊ የችሎታ ትንተና ሪፖርቴ በደህና መጡ። ይህ መተግበሪያ የእኔን የፕሮግራሚንግ ቋንቋዎች ብቃት፣ የተለያዩ የቴክኖሎጂ ዘርፎች ተሞክሮ እና የዳታ ሳይንስ እውቀቴን በዝርዝር የሚያሳይ በይነተገናኝ መድረክ ነው።",
+                "terminal-whoami": "MAMILA - Full Stack software engineer, Data scientist & AI innovator.",
+                "explorer-title": "የክህሎት በይነተገናኝ መመርመሪያ (Tech Explorer)",
+                "explorer-desc": "ለመመርመር ከዚህ በታች ካሉት የፕሮግራሚንግ ቋንቋዎች አንዱን ይምረጡ። ያንን ቋንቋ ተጠቅሜ የምሰራባቸው ዋና ዋና የሙያ ዘርፎች ወዲያውኑ ይገለጣሉ።",
+                "explorer-subtitles": "ዋና ዋና የሥራ ዘርፎች (Domains)",
+                "analytics-title": "የክህሎት እና የዘርፍ ትንተና (Analytics Dashboard)",
+                "analytics-desc": "በተለያዩ የሥራ ዘርፎች ላይ ያለኝን የክህሎት ስርጭት እና የትኩረት አቅጣጫዎች የሚያሳዩ በይነተገናኝ ግራፎች።",
+                "chart1-title": "የክህሎት ደረጃ (Skill Distribution)",
+                "chart1-desc": "የተጠቀሱትን ቋንቋዎች የማስተዳደርና የመጠቀም ብቃት በመቶኛ ሲሰላ።",
+                "chart2-title": "የትኩረት አቅጣጫ (Domain Focus)",
+                "chart2-desc": "በተለያዩ የቴክኖሎጂ ዘርፎች ላይ ያለኝ የሥራ ሰዓት እና የትኩረት ድርሻ።",
+                "projects-title": "ታዋቂ ፕሮጀክቶች (Featured Projects)",
+                "projects-desc": "በተለያዩ የቴክኖሎጂ ስብስቦች በመጠቀም የገነባኋቸው ምርጥ ፕሮጀክቶች ዝርዝር።",
+                "proj1-desc": "በNLP (Natural Language Processing) እና የማሽን ለርኒንግ ስልተ-ቀመሮች የተገነባ የንግግር አርቴፊሻል ኢንተለጀንስ።",
+                "proj2-desc": "በይነተገናኝ የሆኑ አኒሜሽኖችን እና ግራፊክሶችን የያዘ፣ እጅግ ውብ እና ዘመናዊ የግል ፖርትፎሊዮ ድረ-ገጽ።",
+                "proj3-desc": "MERN (MongoDB, Express, React, Node.js) ስብስብን በመጠቀም የተሰራ እጅግ አስተማማኝ የኤሌክትሮኒክስ ግብይት መተግበሪያ።",
+                "projects-view": "ሪፖዚቶሪ ተመልከት",
+                "contact-title": "አብረን እንስራ!",
+                "contact-desc": "በAI/ML፣ ሰርቨር ልማት ወይም በድርጅታዊ መተግበሪያዎች ላይ አብረን ለመስራት ፍላጎት ካለዎት፣ በሚከተሉት መንገዶች ሊያገኙኝ ይችላሉ።",
+                "contact-email": "ኢሜይል ላክልኝ",
+                "contact-tg": "ቴሌግራም"
+            },
+            en: {
+                "nav-intro": "Intro",
+                "nav-explorer": "Tech Explorer",
+                "nav-analytics": "Analytics",
+                "nav-projects": "Projects",
+                "nav-contact-btn": 'Contact Me <i class="fa-solid fa-arrow-right ml-2"></i>',
+                "hero-title-1": "Engineering",
+                "hero-title-glowing": "Efficiency",
+                "hero-title-2": "and Innovation in Tech.",
+                "hero-desc": "Welcome to my professional capability analysis report. This interactive application provides a deep analytics insight into my programming language competencies, domain vertical experiences, and architectural proficiencies.",
+                "terminal-whoami": "MAMILA - Full Stack Software Engineer, Data Scientist & AI Innovator.",
+                "explorer-title": "Interactive Tech Stack Explorer",
+                "explorer-desc": "Select any programming language button below to explore my production experience, focus paradigms, and specialty domains.",
+                "explorer-subtitles": "Core Technical Domains",
+                "analytics-title": "Professional Capabilities Analytics Dashboard",
+                "analytics-desc": "Quantitative representations of language distribution and production metrics across technology sectors.",
+                "chart1-title": "Language Proficiency Rating (%)",
+                "chart1-desc": "Evaluated competence level mapping based on system scale and runtime deployment.",
+                "chart2-title": "Primary Domains Allocation Profile",
+                "chart2-desc": "Operational hour ratio distribution across specialized computer science sub-sectors.",
+                "projects-title": "Featured Solutions Repository",
+                "projects-desc": "Highlighted applications implementing complex structural engineering designs and performance optimization.",
+                "proj1-desc": "High-fidelity conversational artificial intelligence built on proprietary pipelines, NLP models, and classification systems.",
+                "proj2-desc": "Interactive, performant personal identity platform featuring high-fidelity CSS and interactive animations.",
+                "proj3-desc": "Fully scalable modern transactional portal utilizing the robust MERN paradigm, secure API handlers, and relational indexing.",
+                "projects-view": "Explore Repository",
+                "contact-title": "Initiate Collaboration",
+                "contact-desc": "Interested in deploying intelligent AI models, complex system backends, or architectural solutions? Let's connect.",
+                "contact-email": "Drop an Email",
+                "contact-tg": "Telegram Chat"
+            }
+        };
+
+        let currentLang = 'am';
+        let activeLangKey = 'python';
+
+        // Filter Logic for technology dashboard
+        function filterLanguage(langKey) {
+            activeLangKey = langKey;
+            const data = langDatabase[langKey][currentLang];
+            
+            // Highlight Selected Button
+            const container = document.getElementById('lang-btn-container');
+            const buttons = container.getElementsByTagName('button');
+            for (let btn of buttons) {
+                btn.className = "px-4 py-3 bg-white/5 text-white border border-white/10 hover:border-[#ff751f]/50 font-bold rounded-lg transition-all duration-300 text-sm flex items-center justify-center gap-2";
+            }
+            
+            document.getElementById(`btn-${langKey}`).className = "px-4 py-3 bg-[#ff751f] text-black border border-[#ff751f] font-bold rounded-lg transition-all duration-300 text-sm flex items-center justify-center gap-2";
+
+            // Update View with smooth fade out/in effect
+            const box = document.getElementById('domain-details-box');
+            box.style.opacity = 0;
+            box.style.transform = "translateY(5px)";
+            box.style.transition = "all 0.2s ease-in-out";
+
+            setTimeout(() => {
+                document.getElementById('lang-icon').innerHTML = langDatabase[langKey][currentLang].icon;
+                document.getElementById('lang-title').innerText = data.title;
+                document.getElementById('lang-tagline').innerText = data.tagline;
+                document.getElementById('lang-description').innerText = data.description;
+
+                let badgesHtml = '';
+                data.badges.forEach(badge => {
+                    badgesHtml += `<span class="px-3 py-1 bg-white/5 border border-white/10 rounded-md text-xs hover:border-[#ff751f]/50 transition duration-300">${badge}</span>`;
+                });
+                document.getElementById('lang-badges').innerHTML = badgesHtml;
+
+                box.style.opacity = 1;
+                box.style.transform = "translateY(0)";
+            }, 200);
+        }
+
+        // Toggle Language function
+        function toggleLanguage(lang) {
+            currentLang = lang;
+            
+            // Toggle Switcher Styles
+            if (lang === 'am') {
+                document.getElementById('lang-am').className = "px-2.5 py-1 text-xs font-bold rounded transition-all duration-300 bg-[#ff751f] text-black";
+                document.getElementById('lang-en').className = "px-2.5 py-1 text-xs font-bold rounded transition-all duration-300 text-gray-400 hover:text-white";
+            } else {
+                document.getElementById('lang-en').className = "px-2.5 py-1 text-xs font-bold rounded transition-all duration-300 bg-[#ff751f] text-black";
+                document.getElementById('lang-am').className = "px-2.5 py-1 text-xs font-bold rounded transition-all duration-300 text-gray-400 hover:text-white";
+            }
+
+            // Translate static elements with data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang] && translations[lang][key]) {
+                    el.innerHTML = translations[lang][key];
+                }
+            });
+
+            // Update dynamically open Tech Explorer Profile
+            filterLanguage(activeLangKey);
+
+            // Update Chart Legends
+            skillsChart.data.datasets[0].label = (lang === 'am') ? 'የችሎታ ደረጃ (%)' : 'Proficiency Rating (%)';
+            skillsChart.update();
+
+            domainChart.data.datasets[0].label = (lang === 'am') ? 'የስራ ትኩረት (Focus Ratio)' : 'Domain Focus (Focus Ratio)';
+            domainChart.update();
+        }
+
+        // Global Chart instances
+        let skillsChart;
+        let domainChart;
+
+        // Initialize Skill Distribution Chart
+        const ctxSkills = document.getElementById('skillsChart').getContext('2d');
+        skillsChart = new Chart(ctxSkills, {
+            type: 'bar',
+            data: {
+                labels: ['Python', 'JavaScript', 'Java', 'C++', 'C#', 'Swift'],
+                datasets: [{
+                    label: 'የችሎታ ደረጃ (%)',
+                    data: [95, 90, 85, 80, 85, 75],
+                    backgroundColor: 'rgba(255, 117, 31, 0.75)',
+                    borderColor: '#ff751f',
+                    borderWidth: 2,
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: '#e5e5e5' } }
+                },
+                scales: {
+                    y: { 
+                        beginAtZero: true, 
+                        grid: { color: 'rgba(255,255,255,0.08)' }, 
+                        ticks: { color: '#e5e5e5' } 
+                    },
+                    x: { 
+                        grid: { display: false }, 
+                        ticks: { color: '#e5e5e5' } 
+                    }
+                }
+            }
+        });
+
+        // Initialize Domain Focus Chart
+        const ctxDomain = document.getElementById('domainChart').getContext('2d');
+        domainChart = new Chart(ctxDomain, {
+            type: 'radar',
+            data: {
+                labels: ['AI & ML', 'Web Dev', 'Mobile Apps', 'Game Dev', 'System Dev', 'Cloud / IoT'],
+                datasets: [{
+                    label: 'የስራ ትኩረት (Focus Ratio)',
+                    data: [90, 85, 75, 80, 70, 78],
+                    backgroundColor: 'rgba(255, 117, 31, 0.15)',
+                    borderColor: '#ff751f',
+                    pointBackgroundColor: '#ff751f',
+                    pointBorderColor: '#ffffff',
+                    pointHoverBackgroundColor: '#ffffff',
+                    pointHoverBorderColor: '#ff751f',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(255,255,255,0.1)' },
+                        grid: { color: 'rgba(255,255,255,0.1)' },
+                        pointLabels: { color: '#e5e5e5', font: { size: 11, family: 'Inter' } },
+                        ticks: { display: false },
+                        suggestedMin: 50
+                    }
+                },
+                plugins: {
+                    legend: { labels: { color: '#e5e5e5' } }
+                }
+            }
+        });
+
+        // Initialize dynamic elements on page load
+        window.onload = function() {
+            filterLanguage('python');
+        };
+    </script>
+</body>
+</html>
